@@ -1,0 +1,44 @@
+# Dependências
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+
+# Build
+dist
+build
+
+# Testes
+coverage
+*.tgz
+
+# Logs
+logs
+*.log
+
+# Runtime
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Outros
+README.md
+docs/

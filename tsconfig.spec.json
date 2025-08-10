@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist-test",
+    "module": "commonjs",
+    "types": ["jest", "node", "supertest"]
+  },
+  "include": ["**/*.ts", "src/**/*", "test/**/*"],
+  "exclude": ["node_modules"]
+}

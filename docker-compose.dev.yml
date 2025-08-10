@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # Aplicação NestJS em modo desenvolvimento
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: backend-saira-app-dev
+    ports:
+      - "3000:3000"
+      - "9229:9229" # Debug port
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - MONGO_URI=mongodb://mongo:27017/saira_dev
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - saira-network
+    restart: unless-stopped
+
+  # MongoDB para desenvolvimento
+  mongo:
+    image: mongo:7.0
+    container_name: backend-saira-mongo-dev
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=saira_dev
+    volumes:
+      - mongo_dev_data:/data/db
+    networks:
+      - saira-network
+    restart: unless-stopped
+
+  # Redis para desenvolvimento
+  redis:
+    image: redis:7-alpine
+    container_name: backend-saira-redis-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    networks:
+      - saira-network
+    restart: unless-stopped
+
+volumes:
+  mongo_dev_data:
+  redis_dev_data:
+
+networks:
+  saira-network:
+    driver: bridge
